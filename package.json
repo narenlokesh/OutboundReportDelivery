@@ -1,0 +1,55 @@
+{
+  "name": "OutBoundReport",
+  "version": "1.0.0",
+  "description": "A simple CAP project.",
+  "dependencies": {
+    "@sap-cloud-sdk/connectivity": "^4",
+    "@sap-cloud-sdk/http-client": "^4",
+    "@sap-cloud-sdk/resilience": "^4.3.1",
+    "@sap/cds": "^9",
+    "@sap/xssec": "^4",
+    "cds": "^0.2.0",
+    "express": "^4",
+    "requires": "^1.0.2"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2",
+    "@sap/cds-dk": "^9.6.1"
+  },
+  "scripts": {
+    "start": "cds-serve"
+  },
+  "private": true,
+  "cds": {
+    "requires": {
+      "outbounddelivery": {
+        "kind": "odata-v2",
+        "model": "srv/external/outbounddelivery",
+        "credentials": {
+          "destination": "BTP_BAS_S4H",
+          "path": "/sap/opu/odata/sap/API_OUTBOUND_DELIVERY_SRV;v=0002/"
+        }
+      },
+      "SALESORDER": {
+        "kind": "odata-v2",
+        "model": "srv/external/SALESORDER",
+        "credentials": {
+          "destination": "BTP_BAS_S4H",
+          "path": "/sap/opu/odata/sap/API_SALES_ORDER_SRV"
+        }
+      },
+      "[production]": {
+        "auth": "xsuaa"
+      },
+      "destinations": true,
+      "API_MRP_MATERIALS_SRV_01": {
+        "kind": "odata-v2",
+        "model": "srv/external/API_MRP_MATERIALS_SRV_01",
+        "credentials": {
+          "destination": "BTP_BAS_S4H",
+          "path": "/sap/opu/odata4/sap/api_salesorder/srvd_a2x/sap/salesorder/0001/"
+        }
+      }
+    }
+  }
+}
